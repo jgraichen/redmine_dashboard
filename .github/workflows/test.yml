@@ -17,17 +17,17 @@ jobs:
       matrix:
         include:
           - ruby: "4.0"
-            redmine: "7.0.3"
+            redmine: "7.0.4"
           - ruby: "3.4"
-            redmine: "7.0.3"
+            redmine: "7.0.4"
           - ruby: "3.4"
-            redmine: "6.1.6"
+            redmine: "6.1.7"
           - ruby: "3.3"
-            redmine: "6.1.6"
+            redmine: "6.1.7"
           - ruby: "3.3"
-            redmine: "6.0.12"
+            redmine: "6.0.13"
           - ruby: "3.2"
-            redmine: "6.0.12"
+            redmine: "6.0.13"
       fail-fast: false
 
     env:
