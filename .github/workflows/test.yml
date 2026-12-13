@@ -79,7 +79,7 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
-          ruby-version: "4.0.7"
+          ruby-version: "4.0.10"
           bundler-cache: True
 
       - run: bundle exec rubocop --fail-level E --extra-details --display-time --color
@@ -112,7 +112,7 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
-          ruby-version: "4.0.7"
+          ruby-version: "4.0.10"
           bundler-cache: True
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: bun install
@@ -128,7 +128,7 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
-          ruby-version: "4.0.7"
+          ruby-version: "4.0.10"
           bundler-cache: True
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: bun install
