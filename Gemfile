@@ -13,8 +13,7 @@ group :test do
   gem 'rspec', '~> 3.10'
   gem 'rspec-rails'
 
-  # Redmine already defines capybara and puma, which required to run
-  # browser tests.
+  gem 'cuprite'
 end
 
 # If rubocop is already defined, the Gemfile is loaded through Redmine's
