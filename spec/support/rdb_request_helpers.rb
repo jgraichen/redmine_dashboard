@@ -38,11 +38,6 @@ module RdbRequestHelpers
     login_as('admin', 'admin')
   end
 
-  # Renders an image of current page with poltergeist.
-  def render_image(name)
-    page.driver.render("../../screenshot-#{name}.png", full: true)
-  end
-
   def select_filter(filter, value)
     find_menu_link(filter).click
     find_menu_container(filter).click_link value

@@ -2,24 +2,33 @@
 
 require 'capybara/rails'
 require 'capybara/rspec'
+require 'capybara/cuprite'
 
 Capybara.default_host = 'http://example.org'
-Capybara.javascript_driver = :selenium_chrome
 Capybara.default_max_wait_time = 15
 
-if %w[0 no off false].include?(ENV['HEADLESS'])
-  Capybara.javascript_driver = :selenium_chrome
-else
-  Capybara.javascript_driver = :selenium_chrome_headless
+# Cuprite talks to Chrome directly via CDP and needs no chromedriver. It
+# uses the Chrome or Chromium found on the system; set BROWSER_PATH to
+# use a specific binary.
+Capybara.register_driver(:cuprite) do |app|
+  Capybara::Cuprite::Driver.new(
+    app,
+    window_size: [1280, 1024],
+    headless: %w[0 no off false].exclude?(ENV.fetch('HEADLESS', nil)),
+    process_timeout: 30,
+    timeout: 15,
+    # Pin locale and timezone so have same behavior everywhere
+    env: {
+      'TZ' => 'UTC',
+      'LANG' => 'en_US.UTF-8',
+      'LANGUAGE' => 'en_US'
+    },
+    browser_options: {
+      'lang' => 'en-US',
+      'accept-lang' => 'en-US,en',
+      **(ENV['CI'] ? {'no-sandbox' => nil} : {})
+    },
+  )
 end
 
-RSpec.configure do |config|
-  config.before(:each, js: true) do
-    page.driver.browser.manage.window.resize_to(1280, 1024)
-
-    # https://github.com/teamcapybara/capybara/issues/2800#issuecomment-2728801284
-    unless page.driver.invalid_element_errors.include?(Selenium::WebDriver::Error::UnknownError)
-      page.driver.invalid_element_errors << Selenium::WebDriver::Error::UnknownError
-    end
-  end
-end
+Capybara.javascript_driver = :cuprite

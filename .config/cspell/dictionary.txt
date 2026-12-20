@@ -2,6 +2,7 @@ actionview
 adminadmin
 autoellipsis
 Bitnami
+chromedriver
 CLDR
 coluid
 createuser
