@@ -41,7 +41,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: setup postgres
+      - name: Set up PostgreSQL
         run: |
           sudo systemctl start postgresql
           sudo -u postgres createuser -s ${USER}
@@ -51,19 +51,19 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: True
 
-      - name: setup cache
+      - name: Set up Redmine download cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: vendor
           key: v5-ruby-${{ matrix.ruby }}-redmine-${{ matrix.redmine }}
 
-      - name: install dependencies
+      - name: Install dependencies
         run: sudo apt-get install --quiet --yes subversion
 
-      - name: setup redmine ${{ matrix.redmine }}
+      - name: Set up redmine ${{ matrix.redmine }}
         run: ./redmine update
 
-      - name: run tests
+      - name: Run tests
         run: ./redmine exec bundle exec rspec --force-color --format doc
 
   rubocop:
