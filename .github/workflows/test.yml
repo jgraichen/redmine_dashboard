@@ -91,7 +91,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: editorconfig-checker/action-editorconfig-checker@7e30171fc973d78099d7dfc78e27c07d3c4a639f # main
+      - uses: editorconfig-checker/action-editorconfig-checker@5422806fa6f9d3e51e4089cf0c91f7b1605b4b02 # main
       - run: editorconfig-checker
 
   spellcheck:
