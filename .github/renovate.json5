@@ -18,6 +18,15 @@
       groupName: "NPM",
       automerge: true,
     },
+    // Upgrade stylelint and its configs and plugins together, as their
+    // versions usually depend on each other or they change rules
+    // together.
+    {
+      matchFileNames: ["+(package.json)"],
+      matchPackageNames: ["stylelint", "stylelint-*"],
+      matchUpdateTypes: ["major"],
+      groupName: "stylelint",
+    },
     // Group all redmine updates together
     {
       matchManagers: ["custom.regex"],
