@@ -5,13 +5,13 @@
     "defaults and baseline widely available with downstream"
   ],
   "devDependencies": {
-    "@herb-tools/formatter": "0.11.2",
-    "@herb-tools/linter": "0.11.2",
+    "@herb-tools/formatter": "0.11.3",
+    "@herb-tools/linter": "0.11.3",
     "@types/bun": "latest",
     "editorconfig-checker": "7.0.0",
     "husky": "9.1.7",
-    "lint-staged": "17.6.1",
-    "prettier": "3.10.1",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.3",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0",
     "stylelint-no-unsupported-browser-features": "8.1.2"
