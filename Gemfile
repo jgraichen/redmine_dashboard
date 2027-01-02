@@ -24,6 +24,6 @@ if @dependencies.none? {|d| d.name == 'rubocop' }
     gem 'herb', '~> 0.11.0'
     gem 'rubocop', '~> 1.93.0'
     gem 'rubocop-performance', '~> 1.27.0'
-    gem 'rubocop-rails', '~> 2.38.0'
+    gem 'rubocop-rails', '~> 2.39.0'
   end
 end
